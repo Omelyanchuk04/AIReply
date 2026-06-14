@@ -1,0 +1,367 @@
+.sidebar {
+  width: 300px;
+  height: 100%;
+  background: var(--bg-main);
+  border-radius: 30px;
+  box-shadow: 5px 0 15px var(--shadow-dark);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  z-index: 10;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.1s ease; /* Додаємо плавність для теми */
+}
+
+.user_profile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.user_avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--bg-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 20px;
+  color: var(--text-secondary);
+  box-shadow:
+    5px 5px 10px var(--shadow-dark),
+    -5px -5px 10px var(--shadow-light);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.1s ease;
+}
+
+.logout_btn {
+  background: var(--bg-main);
+  border: none;
+  width: 40px;
+  height: 40px;
+  aspect-ratio: 1/1;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--accent-red);
+  box-shadow:
+    5px 5px 10px var(--shadow-dark),
+    -5px -5px 10px var(--shadow-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.1s ease;
+}
+
+.logout_btn:active {
+  box-shadow:
+    inset 3px 3px 7px var(--shadow-dark),
+    inset -3px -3px 7px var(--shadow-light);
+}
+
+.search_box {
+  padding: 20px 15px 0 15px;
+}
+
+.search_input {
+  width: 100%;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 50px;
+  background: var(--bg-main);
+  box-shadow:
+    inset 5px 5px 10px var(--shadow-dark),
+    inset -5px -5px 10px var(--shadow-light);
+  outline: none;
+  color: var(--text-primary);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.1s ease;
+}
+
+.chat_list {
+  margin-top: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  overflow-y: auto;
+  padding: 30px 5px;
+}
+
+.chat_item {
+  display: flex;
+  max-width: 270px;
+  width: 100%;
+  align-items: center;
+  padding: 15px;
+  border-radius: 15px;
+  cursor: pointer;
+  margin-bottom: 8px;
+  transition: all 0.2s ease;
+  color: var(--text-primary);
+}
+
+.chat_item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--hover-highlight),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.chat_item:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    12px 12px 30px var(--shadow-dark),
+    -12px -12px 30px var(--shadow-light);
+}
+
+.chat_item.active {
+  background: var(--bg-main);
+  box-shadow:
+    inset 5px 5px 10px var(--shadow-dark),
+    inset -5px -5px 10px var(--shadow-light);
+}
+
+.chat_info h4 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.chat_info p {
+  margin: 5px 0 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 150px;
+}
+
+.avatar_wrapper {
+  position: relative;
+  margin-right: 15px;
+}
+
+.online_status_dot {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 12px;
+  height: 12px;
+  background-color: var(--accent-green);
+  border: 2px solid var(--bg-main); /* Важливо: обводка під колір фону */
+  border-radius: 50%;
+  box-shadow: 0 0 5px var(--accent-green-shadow);
+}
+
+.chat_info_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.unread_badge {
+  background-color: var(--accent-red);
+  color: #ffffff; /* Текст на бейджі завжди білий */
+  font-size: 10px;
+  font-weight: bold;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  box-shadow: 0 2px 5px var(--accent-red-shadow);
+  animation: pulse 2s infinite;
+}
+
+/* 🔥 ДОДАНО: Індикатор нового лайка у списку чатів */
+.like_badge {
+  background-color: var(--bg-main);
+  font-size: 10px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    2px 2px 5px var(--shadow-dark),
+    -2px -2px 5px var(--shadow-light);
+  margin-right: 8px; /* Відступ від лічильника непрочитаних */
+  animation: popBadge 0.3s ease forwards;
+}
+
+@keyframes popBadge {
+  0% {
+    transform: scale(0);
+  }
+  80% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.modal_overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5); /* Overlay залишаємо статичним */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal_content {
+  background: var(--bg-main);
+  padding: 20px;
+  border-radius: 15px;
+  width: 300px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); /* Тут краще звичайна тінь */
+  color: var(--text-primary);
+}
+
+.add_group_chat_btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-main);
+  border: none;
+  cursor: pointer;
+  color: var(--text-primary);
+}
+
+.modal_user_list {
+  max-height: 150px;
+  overflow-y: auto;
+  margin-bottom: 15px;
+}
+
+.modal_user_item {
+  padding: 8px;
+  margin: 4px 0;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+.modal_user_item.selected {
+  background: var(--accent-green);
+  color: #ffffff;
+}
+
+.modal_actions {
+  display: flex;
+  justify-content: space-between;
+}
+
+.create_btn {
+  background: var(--accent-green);
+  color: #ffffff;
+  border: none;
+  padding: 5px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.create_btn:disabled {
+  background: var(--disabled-bg);
+  color: var(--disabled-text);
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.chat_list::-webkit-scrollbar {
+  width: 6px;
+}
+.chat_list::-webkit-scrollbar-thumb {
+  background-color: var(--shadow-dark);
+  border-radius: 10px;
+}
+
+.messages_area {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-color) transparent;
+}
+
+.messages_area::-webkit-scrollbar {
+  width: 6px;
+}
+
+.messages_area::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.messages_area::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-color);
+  border-radius: 10px;
+}
+
+.messages_area::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-hover);
+}
+
+/* 🔥 ДОДАНО: Мобільна адаптація для Сайдбару */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%; /* На мобілці сайдбар займає весь екран */
+    border-radius: 20px;
+  }
+
+  .chat_item {
+    max-width: 100%; /* Дозволяємо чатам розтягуватися на всю ширину екрана */
+  }
+}

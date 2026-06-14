@@ -1,0 +1,351 @@
+/* ========================================= */
+/* 1. ПАЛІТРА КОЛЬОРІВ (CSS ЗМІННІ)          */
+/* ========================================= */
+
+/* Світла тема (за замовчуванням) */
+/* 1. Світла тема (за замовчуванням) */
+:root {
+  --bg-main: #e0e5ec;
+  --text-primary: #3d4468;
+  --text-secondary: #9499b7;
+
+  /* 🔥 САМЕ ЦИХ ЗМІННИХ ТОБІ ЗАРАЗ НЕ ВИСТАЧАЄ ДЛЯ ОБ'ЄМУ: */
+  --shadow-dark: #bec3cf;
+  --shadow-light: #ffffff;
+  --border-color: rgba(0, 0, 0, 0.05);
+  --hover-highlight: rgba(255, 255, 255, 0.3);
+
+  /* Акцентні кольори */
+  --accent-green: #00c896;
+  --accent-green-shadow: rgba(0, 200, 150, 0.5);
+  --accent-red: #ff3b5c;
+  --accent-red-shadow: rgba(255, 77, 77, 0.4);
+
+  /* Інше */
+  --disabled-bg: #ccc;
+  --disabled-text: #666;
+  --scrollbar-color: rgba(0, 0, 0, 0.2);
+  --scrollbar-hover: rgba(0, 0, 0, 0.3);
+}
+
+/* Робимо так, щоб Twemoji-картинки масштабувалися як шрифт */
+/* Робимо так, щоб Twemoji-картинки масштабувалися як шрифт і стояли в ряд */
+.twemoji {
+  width: 1.2em;
+  height: 1.2em;
+  margin: 0 0.05em 0 0.1em;
+  vertical-align: -0.1em;
+  display: inline-block !important; /* 🔥 САМЕ ЦЕЙ РЯДОК ВИПРАВЛЯЄ ВЕРТИКАЛЬНІСТЬ */
+}
+
+/* =========================================
+   КАСТОМНИЙ СКРОЛБАР ДЛЯ ВСЬОГО ДОДАТКУ
+========================================= */
+
+/* Для Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+
+/* Для Chrome, Edge, Opera, Safari */
+::-webkit-scrollbar {
+  width: 6px; /* Робимо його тонким і акуратним */
+  height: 6px; /* Для горизонтального скролу, якщо десь буде */
+}
+
+/* Фон скролбара (трек) */
+::-webkit-scrollbar-track {
+  background: transparent; /* Прозорий, щоб зливався з фоном додатку */
+}
+
+/* Сам повзунок (thumb) */
+::-webkit-scrollbar-thumb {
+  background: rgba(
+    255,
+    255,
+    255,
+    0.15
+  ); /* Напівпрозорий білий, підходить і для темної, і для світлої теми */
+  border-radius: 10px; /* Заокруглені кінці */
+}
+
+/* Повзунок при наведенні мишки */
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(
+    255,
+    255,
+    255,
+    0.3
+  ); /* Трохи світлішає, коли наводиш курсор */
+}
+/* 2. Темна тема */
+[data-theme="dark"] {
+  --bg-main: #23272f;
+  --text-primary: #e0e5ec;
+  --text-secondary: #8b949e;
+
+  --shadow-dark: #191c22;
+  --shadow-light: #2d323c;
+  --border-color: rgba(255, 255, 255, 0.05);
+  --hover-highlight: rgba(255, 255, 255, 0.05);
+
+  --accent-green: #00e6ac;
+  --accent-green-shadow: rgba(0, 230, 172, 0.5);
+  --accent-red: #ff5c77;
+  --accent-red-shadow: rgba(255, 92, 119, 0.4);
+
+  --disabled-bg: #444;
+  --disabled-text: #888;
+  --scrollbar-color: rgba(255, 255, 255, 0.2);
+  --scrollbar-hover: rgba(255, 255, 255, 0.3);
+}
+/* [data-theme="dark"] {
+  --bg-main: #1a1d24;
+  
+  --text-primary: #ffffff; 
+  --text-secondary: #a3aab5; 
+
+  --shadow-dark: #111318; 
+  --shadow-light: #2d3340; 
+  
+  --border-color: rgba(255, 255, 255, 0.08); 
+  --hover-highlight: rgba(255, 255, 255, 0.08);
+
+  --accent-green: #00e6ac;
+  --accent-green-shadow: rgba(0, 230, 172, 0.6);
+  --accent-red: #ff5c77;
+  --accent-red-shadow: rgba(255, 92, 119, 0.5);
+
+
+  --disabled-bg: #333842;
+  --disabled-text: #7a828e;
+  --scrollbar-color: rgba(255, 255, 255, 0.25);
+  --scrollbar-hover: rgba(255, 255, 255, 0.4);
+} */
+/* =========================================
+   ЛАГІДНО-РОЖЕВА ТЕМА (Soft Pink)
+========================================= */
+/* =========================================
+   ЛАГІДНО-РОЖЕВА ТЕМА (Soft UI Pink)
+========================================= */
+/* =========================================
+   ЛАГІДНО-РОЖЕВА ТЕМА (Soft UI Pink - Виправлена)
+========================================= */
+[data-theme="pink"] {
+  --bg-main: #fce4ec;
+
+  --text-primary: #5c4048;
+  --text-secondary: #9c7b85;
+
+  /* 🔥 ОНОВЛЕНО: Ідеальний баланс об'єму */
+  --shadow-dark: #dfc2cb; /* Трохи насиченіша пудрова тінь, щоб відірвати панель від фону */
+  --shadow-light: rgba(
+    255,
+    255,
+    255,
+    0.6
+  ); /* Дуже м'який білий відблиск (не ріже око, але чітко малює ліву/верхню межу) */
+
+  --border-color: rgba(
+    210,
+    160,
+    175,
+    0.3
+  ); /* Помітніший контур для розділення блоків */
+  --hover-highlight: rgba(210, 160, 175, 0.15);
+
+  /* Акцентні кольори */
+  --accent-green: #2bc48a;
+  --accent-green-shadow: rgba(43, 196, 138, 0.3);
+  --accent-red: #ff6b81;
+  --accent-red-shadow: rgba(255, 107, 129, 0.3);
+
+  /* Інше */
+  --disabled-bg: #f5dce4;
+  --disabled-text: #bda2ab;
+  --scrollbar-color: rgba(92, 64, 72, 0.15);
+  --scrollbar-hover: rgba(92, 64, 72, 0.25);
+}
+
+/* =========================================
+   MACOS БЛАКИТНА ТЕМА (Cupertino Blue)
+========================================= */
+/* =========================================
+   БЛАКИТНА ТЕМА (Sky Blue)
+========================================= */
+[data-theme="blue"] {
+  /* Фон: ніжний небесно-блакитний колір */
+  --bg-main: #e3f2fd;
+
+  /* Текст: глибокий темно-синій (замість чорного) для гармонії та контрасту */
+  --text-primary: #1e3a5f;
+  --text-secondary: #5b7a99;
+
+  /* Неоморфні тіні: темна — насичено блакитна, світла — чисто біла */
+  --shadow-dark: #c1d6e8;
+  --shadow-light: #ffffff;
+
+  --border-color: rgba(255, 255, 255, 0.5);
+  --hover-highlight: rgba(255, 255, 255, 0.6);
+
+  /* Акцентні кольори: фірмовий яскравий синій */
+  --accent-green: #007aff;
+  --accent-green-shadow: rgba(0, 122, 255, 0.3);
+  --accent-red: #ff3b30;
+  --accent-red-shadow: rgba(255, 59, 48, 0.3);
+
+  /* Інше */
+  --disabled-bg: #cce0f0;
+  --disabled-text: #8ca8c4;
+  --scrollbar-color: rgba(30, 58, 95, 0.15);
+  --scrollbar-hover: rgba(30, 58, 95, 0.25);
+}
+
+/* ========================================= */
+/* 2. СКИДАННЯ СТИЛІВ (RESET)                */
+/* ========================================= */
+
+/* Скидання бокс-моделі для всіх елементів */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Прибираємо зовнішні та внутрішні відступи у стандартних тегів */
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+/* Робимо списки чистими (без маркерів) */
+ul,
+ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ========================================= */
+/* 3. ГЛОБАЛЬНИЙ ФІКС ДЛЯ APP-LIKE ІНТЕРФЕЙСУ*/
+/* ========================================= */
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%; /* Жорстка висота, не min-height */
+  margin: 0;
+  padding: 0;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* Забороняємо скрол на рівні вікна браузера. 
+     Скрол буде тільки всередині потрібних блоків (чатів) */
+  overflow: hidden;
+}
+
+/* Спеціальний фікс для React (Vite), щоб він не обмежував ширину */
+#root {
+  max-width: none !important;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ========================================= */
+/* 4. ОСНОВНІ НАЛАШТУВАННЯ BODY ТА ТЕМИ      */
+/* ========================================= */
+
+/* Додаткові налаштування для body + ПІДКЛЮЧЕННЯ ТЕМИ */
+body {
+  text-rendering: optimizeSpeed;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+
+  /* Використовуємо CSS-змінні замість жорстких кольорів */
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+
+  /* Плавний перехід кольорів при зміні теми */
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* ========================================= */
+/* 5. ДОДАТКОВІ НАЛАШТУВАННЯ (МЕДІА, ФОРМИ)  */
+/* ========================================= */
+
+/* Налаштування для зображень та медіа */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Скидання стилів для форм та кнопок */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  /* Прибираємо стандартні рамки фокусу браузера, ми малюємо свої */
+  outline: none;
+
+  /* Плавний перехід для тексту в інпутах (опціонально) */
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* Змушуємо браузер рендерити важкі елементи через відеокарту */
+button,
+input,
+textarea,
+.message,
+[class*="card"],
+[class*="bubble"] {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Глобальний запобіжник від transition: all для тіней на майбутнє */
+* {
+  will-change: auto;
+}
+
+/* Прибираємо стандартне оформлення посилань */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Видаляємо анімації для accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,500 @@
+.chat_window {
+  flex: 1;
+  height: 100%;
+  background: var(--bg-main);
+  border-radius: 30px;
+  box-shadow:
+    10px 10px 20px var(--shadow-dark),
+    -10px -10px 20px var(--shadow-light);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.1s ease;
+}
+
+.chat_header {
+  padding: 20px;
+  border-bottom: 1px solid var(--border-color);
+  font-weight: bold;
+  font-size: 18px;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  z-index: 5;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.1s ease;
+}
+
+.back_btn {
+  background: var(--bg-main);
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  box-shadow:
+    5px 5px 10px var(--shadow-dark),
+    -5px -5px 10px var(--shadow-light);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.1s ease;
+}
+
+.back_btn:active {
+  box-shadow:
+    inset 3px 3px 7px var(--shadow-dark),
+    inset -3px -3px 7px var(--shadow-light);
+}
+
+.messages_area {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.message {
+  max-width: 70%;
+  padding: 12px 18px;
+  border-radius: 20px;
+  font-size: 14px;
+  line-height: 1.4;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.1s ease;
+}
+
+.message.received {
+  align-self: flex-start;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  border-top-left-radius: 5px;
+  box-shadow:
+    5px 5px 10px var(--shadow-dark),
+    -5px -5px 10px var(--shadow-light);
+}
+
+.message.sent {
+  align-self: flex-end;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  border-top-right-radius: 5px;
+  box-shadow:
+    inset 3px 3px 6px var(--shadow-dark),
+    inset -3px -3px 6px var(--shadow-light);
+}
+
+.input_area {
+  padding: 20px;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  background: var(--bg-main);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.1s ease;
+}
+
+.message_input {
+  flex: 1;
+  padding: 15px 20px;
+  border-radius: 50px;
+  border: none;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  outline: none;
+  box-shadow:
+    inset 5px 5px 10px var(--shadow-dark),
+    inset -5px -5px 10px var(--shadow-light);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.1s ease;
+}
+
+.send_btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  background: var(--bg-main);
+  color: var(--accent-green);
+  cursor: pointer;
+  box-shadow:
+    5px 5px 10px var(--shadow-dark),
+    -5px -5px 10px var(--shadow-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    all 0.3s ease,
+    transform 0.1s;
+}
+
+.send_btn:active {
+  transform: scale(0.95);
+  box-shadow:
+    inset 3px 3px 7px var(--shadow-dark),
+    inset -3px -3px 7px var(--shadow-light);
+}
+
+.no_chat_selected {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  font-size: 18px;
+  transition: color 0.3s ease;
+}
+
+.meta_right {
+  display: flex;
+  align-items: center;
+  gap: 4px; /* Акуратна відстань між часом і галочками */
+  margin-left: auto; /* Завжди притискає час до правого краю */
+}
+
+.read_status {
+  font-size: 10px;
+  opacity: 0.7;
+  vertical-align: bottom;
+  color: var(--accent-green);
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* 🔥 ОНОВЛЕНО: Блок метаданих (час, статуси, лайки) */
+.message_meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* Лайки наліво, час направо */
+  gap: 12px; /* Мінімальна відстань між лайками і часом */
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  width: 100%; /* Розтягуємо на всю ширину бульбашки */
+}
+
+.sent .message_meta {
+  justify-content: flex-end;
+}
+
+.received .message_meta {
+  justify-content: flex-start;
+}
+
+.message_time {
+  opacity: 0.7;
+  white-space: nowrap; /* Щоб час ніколи не переносився на новий рядок */
+}
+
+/* 🔥 ДОДАНО: "Оболонка" для лайків та аватарок */
+.likes_shell {
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-main);
+  border-radius: 12px;
+  padding: 2px 6px;
+  /* Легкий Neumorphic ефект для самої оболонки */
+  box-shadow:
+    2px 2px 5px var(--shadow-dark),
+    -1px -1px 3px var(--shadow-light);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.1s ease;
+  animation: shellPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Контейнер для аватарок */
+.avatar_stack {
+  display: flex;
+  align-items: center;
+}
+
+/* 🔥 ДОДАНО: Стилі міні-аватарки */
+.mini_avatar {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--border-color);
+  color: var(--text-primary);
+  font-size: 9px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Межа кольору фону повідомлення для ефекту "вирізання" при накладанні */
+  border: 2px solid var(--bg-main);
+  box-sizing: content-box;
+  transition: transform 0.2s ease;
+}
+
+.mini_avatar:hover {
+  transform: translateY(-2px);
+}
+
+.date_separator {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.date_separator span {
+  background: var(--bg-main);
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  box-shadow:
+    4px 4px 8px var(--shadow-dark),
+    -4px -4px 8px var(--shadow-light);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.1s ease;
+}
+
+.sender_name {
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--accent-green);
+  margin-bottom: 2px;
+  display: block;
+}
+
+.sent .sender_name {
+  display: none;
+}
+
+.read_by_label {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  text-align: right;
+  margin-top: 6px;
+  margin-left: 2px;
+  font-style: italic;
+  max-width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sent .read_by_label {
+  color: var(--text-secondary);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade_in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.loader_container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--border-color);
+  border-left-color: var(--accent-green);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* 🔥 ОНОВЛЕНО: Стилі кнопки лайка під нову оболонку */
+.like_btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 2px;
+  display: flex;
+  align-items: center;
+  outline: none;
+}
+
+.heart {
+  fill: transparent;
+  stroke: var(--text-secondary);
+  stroke-width: 1.5;
+  opacity: 0.7;
+  transition: all 0.25s ease;
+  vector-effect: non-scaling-stroke;
+}
+
+.like_btn:hover .heart {
+  transform: scale(1.1);
+  stroke: #ff4d6d;
+  opacity: 1;
+}
+
+.like_btn.liked .heart {
+  fill: #ff4d6d;
+  stroke: #ff4d6d;
+  stroke-width: 2;
+  opacity: 1;
+  transform: scale(1.15);
+  animation: pop 0.25s ease;
+}
+
+/* 🔥 СТИЛІ ДЛЯ РЕДАГУВАННЯ ТА ВИДАЛЕННЯ */
+.message_actions {
+  position: absolute;
+  top: -15px;
+  right: 15px;
+  display: none;
+  background: var(--bg-main);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 4px 8px;
+  box-shadow:
+    2px 2px 5px var(--shadow-dark),
+    -2px -2px 5px var(--shadow-light);
+  z-index: 10;
+  gap: 8px;
+}
+
+.message.sent:hover .message_actions {
+  display: flex;
+  animation: shellPop 0.2s ease;
+}
+
+.action_btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px;
+  transition: transform 0.2s ease;
+}
+.action_btn:hover {
+  transform: scale(1.2);
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1.15);
+  }
+}
+
+@keyframes shellPop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.messages_area::-webkit-scrollbar {
+  width: 6px;
+}
+
+.messages_area::-webkit-scrollbar-thumb {
+  background-color: var(--shadow-dark);
+  border-radius: 10px;
+}
+
+/* Мобільна адаптація (Планшети) */
+@media (max-width: 768px) {
+  .chat_window {
+    border-radius: 20px;
+  }
+
+  .message {
+    max-width: 85%;
+  }
+}
+
+/* Адаптація для дуже вузьких екранів (Смартфони) */
+@media (max-width: 480px) {
+  .chat_header {
+    padding: 12px 15px;
+  }
+
+  .messages_area {
+    padding: 15px;
+    gap: 10px;
+  }
+
+  .message {
+    max-width: 92%;
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+
+  .input_area {
+    padding: 12px 15px;
+    gap: 10px;
+  }
+
+  .message_input {
+    padding: 12px 15px;
+  }
+
+  .send_btn {
+    width: 45px;
+    height: 45px;
+  }
+}

@@ -1,0 +1,24 @@
+/* variables.css */
+:root {
+  /* Світла тема - класика Apple Style */
+  --bg-main: #f2f2f7;
+  --bg-sidebar: #ffffff;
+  --bg-chat: #ffffff;
+  --text-primary: #000000;
+  --text-secondary: #8e8e93;
+  --accent: #007aff;
+  --bubble-me: #007aff;
+  --bubble-other: #e9e9eb;
+}
+
+[data-theme="dark"] {
+  /* Темна тема - комфорт для очей */
+  --bg-main: #000000;
+  --bg-sidebar: #1c1c1e;
+  --bg-chat: #000000;
+  --text-primary: #ffffff;
+  --text-secondary: #8e8e93;
+  --accent: #0a84ff;
+  --bubble-me: #0a84ff;
+  --bubble-other: #262629;
+}

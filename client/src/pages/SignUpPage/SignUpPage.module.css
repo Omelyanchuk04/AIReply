@@ -1,0 +1,271 @@
+/* SignupPage.module.css */
+
+/* --- FIX FOR AUTOFILL --- */
+.neu_input input:-webkit-autofill,
+.neu_input input:-webkit-autofill:hover,
+.neu_input input:-webkit-autofill:focus,
+.neu_input input:-webkit-autofill:active {
+  background-color: var(--bg-main) !important;
+  -webkit-text-fill-color: var(--text-primary) !important;
+  transition: background-color 5000s ease-in-out 0s;
+  border: none !important;
+}
+
+/* КОНТЕЙНЕР (Центрування) */
+.signup_container {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--bg-main);
+  transition: background 0.3s ease;
+}
+
+/* КАРТКА */
+.signup_card {
+  width: 100%;
+  max-width: 450px;
+  background: var(--bg-main);
+  border-radius: 30px;
+  padding: 40px 40px;
+  box-shadow:
+    20px 20px 60px var(--shadow-dark),
+    -20px -20px 60px var(--shadow-light);
+  position: relative;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.1s ease;
+  border: 1px solid var(--border-color, transparent);
+}
+
+.signup_header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.neu_icon {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 20px;
+  background: var(--bg-main);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    8px 8px 20px var(--shadow-dark),
+    -8px -8px 20px var(--shadow-light);
+  color: var(--text-secondary);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.1s ease;
+}
+
+.signup_header h2 {
+  color: var(--text-primary);
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+  transition: color 0.3s ease;
+}
+
+.signup_header p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+/* --- FORM GROUPS --- */
+.form_group {
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.neu_input {
+  position: relative;
+  background: var(--bg-main);
+  border-radius: 15px;
+  box-shadow:
+    inset 8px 8px 16px var(--shadow-dark),
+    inset -8px -8px 16px var(--shadow-light);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.1s ease;
+}
+
+.neu_input input {
+  width: 100%;
+  background: transparent !important;
+  border: none;
+  padding: 18px 24px;
+  padding-left: 50px;
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 500;
+  outline: none;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.1s ease;
+}
+
+.password_group input {
+  padding-right: 50px !important;
+}
+
+.neu_input input::placeholder {
+  color: transparent;
+}
+
+/* LABEL Animation */
+.neu_input label {
+  position: absolute;
+  left: 50px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  font-size: 15px;
+  pointer-events: none;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.1s ease;
+}
+
+.neu_input input:focus + label,
+.neu_input input:not(:placeholder-shown) + label,
+.neu_input input:-webkit-autofill + label {
+  top: 8px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  transform: translateY(0);
+}
+
+/* LEFT ICON */
+.input_icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: var(--text-secondary);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.1s ease;
+}
+
+.neu_input:focus-within .input_icon {
+  color: var(--text-primary);
+}
+
+/* --- TOGGLE BUTTON (EYE) --- */
+.neu_toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  width: 35px;
+  height: 35px;
+  z-index: 10;
+  outline: none !important;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.1s ease;
+}
+
+.neu_toggle:hover {
+  color: var(--text-primary);
+}
+
+/* BUTTON */
+.neu_button {
+  width: 100%;
+  background: var(--bg-main);
+  border: none;
+  border-radius: 15px;
+  padding: 16px;
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  margin-bottom: 20px;
+  box-shadow:
+    8px 8px 20px var(--shadow-dark),
+    -8px -8px 20px var(--shadow-light);
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.neu_button:active {
+  box-shadow:
+    inset 4px 4px 10px var(--shadow-dark),
+    inset -4px -4px 10px var(--shadow-light);
+  transform: translateY(1px);
+}
+
+/* LINKS */
+.login_link {
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-secondary);
+  transition: color 0.3s ease;
+}
+
+.login_link a {
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.login_link a:hover {
+  color: var(--accent-green);
+}
+
+/* ERRORS */
+.error_text {
+  color: var(--accent-red);
+  font-size: 11px;
+  margin-left: 20px;
+  margin-top: 5px;
+  height: 15px;
+  transition: color 0.3s ease;
+}
+
+.form_group.error .neu_input {
+  box-shadow:
+    inset 8px 8px 16px var(--accent-red-shadow, rgba(255, 59, 92, 0.2)),
+    inset -8px -8px 16px var(--shadow-light),
+    0 0 0 2px var(--accent-red) !important;
+}
